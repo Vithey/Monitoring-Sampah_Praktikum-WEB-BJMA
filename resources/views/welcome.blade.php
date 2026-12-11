@@ -23,8 +23,7 @@
                     <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
                 </a>
 
-                <a href=""
-                   class="btn btn-outline-success btn-lg px-4 fw-bold">
+                <a href="{{ route('login') }}" class="btn btn-outline-success btn-lg px-4 fw-bold">
                     <i class="fas fa-sign-in-alt me-2"></i>Sudah Punya Akun?
                 </a>
             </div>

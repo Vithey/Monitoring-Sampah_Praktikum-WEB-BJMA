@@ -65,7 +65,10 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Masuk</a>
+                        <a class="nav-link btn btn-outline-success px-4 me-2"
+                            href="{{ route('login') }}">
+                            Masuk
+                        </a>
                     </li>
 
                     <li class="nav-item">
