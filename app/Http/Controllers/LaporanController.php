@@ -9,7 +9,16 @@ use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
 {
-    // Menampilkan halaman form lapor
+    //Mengambil laporan Milik user yang blogin berdasarkan NIK DI SESSION
+    public function history()
+    {
+        $riwayat = Laporan::where('nik_pelapor', session('user_nik'))
+                            ->orderBy('created_at','desc')
+                            ->get();
+        return view('riwayat_laporan', compact('riwayat'));                                                                    
+    }
+    
+// Menampilkan halaman form lapor
     public function index()
     {
         return view('lapor_sampah');

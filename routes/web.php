@@ -3,12 +3,19 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MasyarakatController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 // Route Registrasi Masyarakat
+Route::get('/admin/dashboard', [AdminController::class, 'index'])
+    ->name('admin.dashboard');
+
+Route::get('/admin/peta-laporan', [AdminController::class, 'peta'])
+    ->name('admin.peta');
+
 Route::get('/registrasi', [MasyarakatController::class, 'index'])
     ->name('masyarakat.index');
 
@@ -25,8 +32,7 @@ Route::post('/login', [MasyarakatController::class, 'login'])
 Route::post('/logout', [MasyarakatController::class, 'logout'])
     ->name('logout');
 
-
-// Route Halaman Lapor Sampah
+// Route Halaman Masyarakat yang Memerlukan Login
 Route::middleware(['checkMasyarakatSession'])->group(function () {
 
     // Menampilkan form laporan
@@ -37,13 +43,8 @@ Route::middleware(['checkMasyarakatSession'])->group(function () {
     Route::post('/lapor-sampah', [LaporanController::class, 'store'])
         ->name('lapor.store');
 
-});
-
-// Hanya bisa diakses jika sudah login
-// Route Halaman Lapor Sampah
-Route::middleware(['checkMasyarakatSession'])->group(function () {
-    Route::get('/lapor-sampah', function () {
-        return view('lapor_sampah');
-    })->name('lapor.index');
+    // Riwayat laporan masyarakat (Pertemuan III)
+    Route::get('/riwayat-laporan', [LaporanController::class, 'history'])
+        ->name('lapor.history');
 
 });

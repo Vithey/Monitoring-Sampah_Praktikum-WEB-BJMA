@@ -23,11 +23,11 @@ return new class extends Migration
             $table->string('koordinat');
 
             // Kriteria SPK
-            $table->integer('c1');
-            $table->integer('c2');
-            $table->integer('c3');
-            $table->integer('c4');
-            $table->integer('c5');
+            $table->integer('c1'); //vol
+            $table->integer('c2'); //Kebauan
+            $table->integer('c3'); //Jenis
+            $table->integer('c4'); //Lok
+            $table->integer('c5'); //Lama TUmpukan
 
             // Status laporan
             $table->enum('status', ['pending', 'proses', 'selesai'])

@@ -8,50 +8,62 @@
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-
             <div class="card border-0 shadow-lg">
-
                 <div class="card-header bg-success text-white p-3">
                     <h5 class="mb-0 fw-bold">
                         <i class="fas fa-bullhorn me-2"></i>
                         Form Pelaporan Sampah Liar
                     </h5>
                 </div>
-
                 <div class="card-body p-4">
+                    
                     <form action="" method="POST"
                         enctype="multipart/form-data">
 
                         @csrf
+
+                            
+                        {{-- Notifikasi Berhasil --}}
                         @if(session('success'))
                             <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+
                                 <div class="d-flex align-items-center">
                                     <i class="fas fa-check-circle me-2 fs-5"></i>
-                                    <h5 class="alert-heading mb-1 fw-bold">Berhasil!</h5>
+                                    <h5 class="alert-heading mb-1 fw-bold">
+                                        Berhasil!
+                                    </h5>
                                 </div>
 
-                                <p class="mb-0">{{ session('success') }}</p>
+                                <p class="mb-0">
+                                    {{ session('success') }}
+                                </p>
 
                                 <button type="button" class="btn-close"
-                                    data-bs-dismiss="alert" aria-label="Close"></button>
+                                    data-bs-dismiss="alert" aria-label="Close">
+                                </button>
                             </div>
                         @endif
 
+                        {{-- Notifikasi Error --}}
                         @if(session('error'))
                             <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+
                                 <i class="fas fa-exclamation-triangle me-2"></i>
                                 {{ session('error') }}
 
                                 <button type="button" class="btn-close"
-                                    data-bs-dismiss="alert" aria-label="Close"></button>
+                                    data-bs-dismiss="alert" aria-label="Close">
+                                </button>
                             </div>
                         @endif
 
+                        {{-- Identitas Pelapor --}}
                         <div class="alert alert-info border-0 mb-4">
                             <strong>Identitas Pelapor:</strong>
                             {{ session('user_nama') }}
                             (NIK: {{ session('user_nik') }})
                         </div>
+
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
