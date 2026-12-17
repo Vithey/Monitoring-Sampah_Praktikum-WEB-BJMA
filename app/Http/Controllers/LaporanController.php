@@ -24,6 +24,51 @@ class LaporanController extends Controller
         return view('lapor_sampah');
     }
 
+    public function wp()
+    {
+        $laporan = Laporan::all();
+
+        if ($laporan->isEmpty()) {
+            return redirect()->back()->with('error', 'Data laporan masih kosong.');
+        }
+
+        // 1. Tentukan Bobot Kriteria (C1-C5)
+        // C1:Volume, C2:Bau, C3:Jenis, C4:Lokasi, C5:Lama
+        $w = [0.30, 0.15, 0.15, 0.20, 0.20];
+
+        // 2. Perbaikan Bobot (Normalisasi Bobot agar total = 1)
+        $total_w = array_sum($w);
+        $wn = array_map(fn($val) => $val / $total_w, $w);
+
+        $hasil_wp = [];
+
+        foreach ($laporan as $l) {
+
+            // 3. Hitung Vektor S (Pemangkatan Nilai Kriteria dengan Bobot)
+            // Karena semua kriteria bersifat "Benefit", pangkat bernilai positif (+)
+            $s = pow($l->c1, $wn[0]) * pow($l->c2, $wn[1]) * pow($l->c3, $wn[2]) * pow($l->c4, $wn[3]) * pow($l->c5, $wn[4]);
+
+            $hasil_wp[] = [
+                'id' => $l->id,
+                'nik' => $l->nik_pelapor,
+                'vektor_s' => $s
+            ];
+        }
+
+        // 4. Hitung Vektor V (Nilai Preferensi)
+        $total_s = array_sum(array_column($hasil_wp, 'vektor_s'));
+
+        foreach ($hasil_wp as &$h) {
+            $h['vektor_v'] = $h['vektor_s'] / $total_s;
+        }
+
+        // 5. Ranking berdasarkan Vektor V terbesar (DESC)
+        $hasil_wp = collect($hasil_wp)->sortByDesc('vektor_v')->values()->all();
+
+        return view('admin.wp', compact('hasil_wp', 'laporan'));
+    }
+
+
     // Menyimpan data laporan
     public function store(Request $request)
     {

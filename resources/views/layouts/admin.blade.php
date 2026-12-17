@@ -36,6 +36,14 @@
                     SISTEM MONITORING SAMPAH (VIKOR)
                 </span>
             </li>
+
+            <li class="nav-item">
+                <a href="{{ route('admin.wp') }}" class= "nav-link {{ request()->is('admin/perhitungan-wp') ? 'active' : ''}}">
+                    <i class="nav-icon fas fa-balance-scale"></i>
+                    <p>Metode WP</p>
+                </a>
+
+            </li>
         </ul>
     </nav>
 
@@ -74,6 +82,14 @@
                             class="nav-link {{ request()->is('admin/perhitungan-vikor') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-calculator"></i>
                             <p>Metode VIKOR</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('admin.perbandingan') }}"
+                            class="nav-link {{ request()->is('admin/perbandingan-metode') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-balance-scale"></i>
+                            <p>Perbandingan</p>
                         </a>
                     </li>
 
